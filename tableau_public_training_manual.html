@@ -1,0 +1,236 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Tableau Public Training Manual</title><style>body{margin:0;background:#f3f7f8;color:#203040;font:15px/1.6 Arial}main{max-width:1100px;margin:auto;background:#fff;padding:42px 58px;box-shadow:0 0 30px #17324d18}h1{background:#17324d;color:#fff;padding:28px 32px;margin:-42px -58px 32px;font-size:32px}h2{color:#17324d;border-left:5px solid #00a6a6;padding-left:12px;margin-top:40px}h3{color:#176f73;margin-top:28px}blockquote{background:#e8f7f5;border-left:4px solid #00a6a6;padding:12px 16px}table{border-collapse:collapse;width:100%;margin:18px 0;font-size:13px}th{background:#17324d;color:#fff;text-align:left}th,td{border:1px solid #c9d8dc;padding:8px;vertical-align:top}tr:nth-child(even){background:#f7fbfb}code{background:#eef2f3;padding:2px 5px}pre{background:#17212b;color:#e8ffff;padding:16px;border-radius:6px;overflow:auto}li{margin:4px 0}strong{color:#163f54}@media print{body{background:#fff}main{box-shadow:none;max-width:none}h1{margin:0 0 24px}}</style></head><body><main><p><h1>Tableau Public: 3-Hour Superstore CLEAN Practical Training Manual</h1></p>
+
+<p><strong>Trainer edition | Beginner-friendly | Dataset:</strong> <code>tableau_superstore_clean.xlsx</code> → <code>CLEAN</code> sheet (CSV alternative included)</p>
+
+<p>&gt; <strong>Data note:</strong> The included file is a synthetic, classroom-safe practice dataset with the same practical field structure as the requested Superstore CLEAN workflow. Its numbers are for learning Tableau, not for reporting official Superstore results.</p>
+
+<p><h2>How to use this pack</h2></p>
+<ol><li>Give students the XLSX and CSV files.</li><li>Ask them to use the XLSX first and select <strong>CLEAN</strong>.</li><li>Keep this manual open while demonstrating; students should pause after every numbered action.</li><li>Save worksheets with the exact names shown. Those names make dashboard assembly fast.</li></ol>
+
+<p>---</p>
+<p><h2>ZERO-ERROR START: USE THESE RULES EVERY TIME</h2></p>
+
+<p><strong>Use the exact field names from the <code>CLEAN</code> sheet.</strong> Tableau field names are case-sensitive inside formulas. Copy these formulas exactly:</p>
+
+<ul><li><code>[sales]</code>, <code>[profit]</code>, <code>[quantity]</code>, <code>[discount]</code></li><li><code>[order_id]</code>, <code>[customer_id]</code>, <code>[customer_name]</code></li><li><code>[order_date]</code>, <code>[ship_date]</code></li><li><code>[ship_mode]</code>, <code>[segment]</code>, <code>[region]</code>, <code>[state]</code>, <code>[category]</code>, <code>[sub_category]</code>, <code>[product_name]</code></li></ul>
+
+<p><strong>The repeated click sequence for every worksheet is:</strong></p>
+<ol><li>Click the <strong>New Worksheet</strong> icon at the bottom.</li><li>Double-click the new tab name and type the required worksheet name.</li><li>In the left <strong>Data</strong> pane, locate the field.</li><li>Drag the field to the exact shelf named in this manual: <strong>Rows</strong>, <strong>Columns</strong>, <strong>Filters</strong>, or the <strong>Marks</strong> card.</li><li>Wait for Tableau to finish drawing the view before dragging the next field.</li><li>If Tableau creates the wrong chart, click <strong>Show Me</strong> and choose the chart named in the instructions.</li><li>Format the view only after the marks appear.</li><li>Check the title, labels, tooltip, sort order, and filters before moving on.</li></ol>
+
+<p><strong>If a field is missing:</strong> confirm that the <code>CLEAN</code> sheet is selected and that you are on a worksheet, not the Data Source page. Use the Data pane search box.</p>
+
+<p><strong>If Tableau says a field is invalid:</strong> delete the pill, drag the field again from the Data pane, and check spelling. Do not type a field name manually unless it is inside a calculated field.</p>
+
+<p><strong>If a formula shows an error:</strong> check brackets, spelling, quotation marks, and whether the field is named <code>order_date</code> rather than <code>order date</code>. Use lowercase field names exactly as shown.</p>
+
+<p><strong>If dates show as strings:</strong> click the data-type icon beside <code>order_date</code> or <code>ship_date</code> → choose <strong>Date</strong> → return to the worksheet and drag the date again.</p>
+
+<p><strong>If a number is displaying as text:</strong> click the field icon → choose <strong>Number (Decimal)</strong> for sales/profit/discount or <strong>Number (Whole)</strong> for quantity.</p>
+
+<p><strong>Before continuing after any chart:</strong> say out loud: “What is the business question, what does one mark represent, and what aggregation is Tableau using?”</p>
+
+<p><h2>PART 1 — Tableau basics</h2></p>
+
+<table><thead><tr><th>Concept</th><th>What it means / why we use it</th><th>Where it is</th><th>Superstore example and exact action</th></tr></thead><tbody><tr><td>Tableau</td><td>A visual analytics tool that turns rows into interactive views.</td><td>Tableau Public application</td><td>We turn <code>sales</code>, <code>profit</code>, and geography into charts and decisions.</td></tr><tr><td>Tableau Public</td><td>Free publishing-focused Tableau product. Published workbooks are public.</td><td>Sign in / File menu</td><td>Use only safe practice data; never upload confidential records.</td></tr><tr><td>Desktop / Cloud / Server</td><td>Desktop authors locally; Cloud and Server host governed organizational content.</td><td>Product choice, not a shelf</td><td>Today’s clicks are Tableau Public clicks; labels can differ by version.</td></tr><tr><td>Workbook</td><td>File containing data connections, worksheets, dashboards, and stories.</td><td>Workbook tabs / Save</td><td>This entire class saves one workbook.</td></tr><tr><td>Worksheet</td><td>One individual view.</td><td>Bottom tab, e.g. Sheet 1</td><td><code>Sales by Category</code> is one worksheet.</td></tr><tr><td>Dashboard</td><td>A canvas combining worksheets for one question.</td><td>Bottom “New Dashboard” icon</td><td><code>Executive Sales Overview</code> combines KPIs and charts.</td></tr><tr><td>Story</td><td>Ordered story points built from sheets or dashboards.</td><td>Bottom “New Story” icon</td><td>Six points explain where sales, profit, and risk are.</td></tr><tr><td>Data Source</td><td>The connection and data model Tableau reads.</td><td>Bottom Data Source tab</td><td>Select the <code>CLEAN</code> sheet and inspect field types.</td></tr><tr><td>Dimension</td><td>Categorical/detail field used to slice data.</td><td>Blue fields in Data pane</td><td><code>category</code>, <code>region</code>, <code>state</code>, <code>customer_name</code>.</td></tr><tr><td>Measure</td><td>Numeric field Tableau aggregates.</td><td>Green fields in Data pane</td><td><code>sales</code>, <code>profit</code>, <code>quantity</code>, <code>discount</code>.</td></tr><tr><td>Discrete</td><td>Separate headers/headers-like categories, usually blue.</td><td>Pill color on Rows/Columns</td><td><code>category</code> creates separate bars.</td></tr><tr><td>Continuous</td><td>An axis/range, usually green.</td><td>Pill color and axis</td><td><code>SUM(sales)</code> creates a numeric axis.</td></tr><tr><td>Rows / Columns</td><td>Shelves that define the view’s structure.</td><td>Top of worksheet</td><td>Category on Rows + Sales on Columns = horizontal bars.</td></tr><tr><td>Marks card</td><td>Controls appearance and detail of marks.</td><td>Left-center</td><td>Put <code>profit</code> on Tooltip and <code>region</code> on Color.</td></tr><tr><td>Filters</td><td>Limits records shown without deleting data.</td><td>Filters shelf / filter card</td><td>Filter <code>region</code> to East and West.</td></tr><tr><td>Pages</td><td>Animates or steps through a field one value at a time.</td><td>Pages shelf</td><td>Put <code>order_date</code> on Pages to step through dates.</td></tr><tr><td>Show Me</td><td>Suggests chart types based on selected fields.</td><td>Right side</td><td>Select Category and Sales, then choose bars.</td></tr><tr><td>Analytics pane</td><td>Adds reference lines, trend lines, forecasts, clusters.</td><td>Tab beside Data</td><td>Drag Reference Line to Table for an average line.</td></tr></tbody></table>
+
+<p><strong>Trainer says:</strong> “A worksheet answers one visual question. A dashboard combines worksheets. A story adds a sequence and a business narrative.”</p>
+
+<p>---</p>
+<p><h2>PART 2 — Connect the CLEAN data</h2></p>
+
+<ol><li>Open <strong>Tableau Public</strong> and sign in only if required.</li><li>Choose <strong>Microsoft Excel</strong> on the start page.</li><li>Select <code>tableau_superstore_clean.xlsx</code>.</li><li>On the Data Source page, drag or double-click <strong>CLEAN</strong> into the canvas. Do not select Field Dictionary or START HERE for analysis.</li><li>Inspect the preview: one row is an order line; columns are fields.</li><li>Check icons: dates should be date icons; <code>sales</code>, <code>profit</code>, <code>quantity</code>, <code>discount</code> should be numeric.</li><li>If a field type is wrong, click its data-type icon and choose the correct type. Use Date for <code>order_date</code> and <code>ship_date</code>; Number (decimal) for <code>sales</code>, <code>profit</code>, and <code>discount</code>.</li><li>Click <strong>Sheet 1</strong>. Rename it <code>Sales by Category</code> by double-clicking the tab.</li></ol>
+
+<p><strong>Important field map:</strong></p>
+
+<table><thead><tr><th>Field</th><th>Type</th><th>Dimension/Measure</th><th>Purpose</th><th>Example</th></tr></thead><tbody><tr><td><code>order_id</code></td><td>String</td><td>Dimension</td><td>Order identifier; count unique orders</td><td>Order KPI</td></tr><tr><td><code>order_date</code></td><td>Date</td><td>Dimension</td><td>Time analysis</td><td>Monthly line</td></tr><tr><td><code>ship_date</code></td><td>Date</td><td>Dimension</td><td>Delivery completion</td><td>Shipping days</td></tr><tr><td><code>ship_mode</code></td><td>String</td><td>Dimension</td><td>Service level</td><td>Ship-mode bars</td></tr><tr><td><code>customer_id</code></td><td>String</td><td>Dimension</td><td>Unique customer</td><td>Customer count</td></tr><tr><td><code>customer_name</code></td><td>String</td><td>Dimension</td><td>Customer label</td><td>Top customers</td></tr><tr><td><code>segment</code></td><td>String</td><td>Dimension</td><td>Consumer/Corporate/Home Office</td><td>Segment pie</td></tr><tr><td><code>state</code></td><td>String</td><td>Dimension</td><td>Map geography</td><td>State map</td></tr><tr><td><code>region</code></td><td>String</td><td>Dimension</td><td>East/West/Central/South</td><td>Region filter</td></tr><tr><td><code>category</code></td><td>String</td><td>Dimension</td><td>Product family</td><td>Category bars</td></tr><tr><td><code>sub_category</code></td><td>String</td><td>Dimension</td><td>Product subgroup</td><td>Profit bars</td></tr><tr><td><code>product_name</code></td><td>String</td><td>Dimension</td><td>Product detail</td><td>Top 10</td></tr><tr><td><code>sales</code></td><td>Number</td><td>Measure</td><td>Revenue</td><td>SUM(sales)</td></tr><tr><td><code>quantity</code></td><td>Number</td><td>Measure</td><td>Units</td><td>SUM(quantity)</td></tr><tr><td><code>discount</code></td><td>Number</td><td>Measure</td><td>Discount rate</td><td>Scatter plot</td></tr><tr><td><code>profit</code></td><td>Number</td><td>Measure</td><td>Profit</td><td>SUM(profit)</td></tr></tbody></table>
+
+<p><strong>Trainer says:</strong> “Blue fields usually describe the business; green fields usually measure it. Tableau aggregates measures unless we tell it otherwise.”</p>
+
+<p>---</p>
+<p><h2>PART 3 — Eight basic worksheets</h2></p>
+
+<p>Use this pattern every time: <strong>BUSINESS QUESTION → FIELDS REQUIRED → DRAG &amp; DROP → WHAT HAPPENS → MODIFICATION → FORMATTING → INTERACTION → BUSINESS INSIGHT</strong>.</p>
+
+<p><h3>Worksheet 1 — Sales by Category (bar chart)</h3></p>
+<ul><li><strong>Question:</strong> Which category generates the most sales?</li><li><strong>Fields:</strong> <code>category</code>, <code>sales</code>, <code>profit</code>, <code>region</code>.</li><li><strong>Steps:</strong> Drag <code>category</code> to <strong>Rows</strong> → drag <code>sales</code> to <strong>Columns</strong> → choose <strong>Show Me → horizontal bars</strong> if needed → click Sort Descending → drag <code>profit</code> to <strong>Tooltip</strong> → drag <code>region</code> to <strong>Filters</strong> and select All.</li><li><strong>Happens:</strong> Tableau creates one mark per category and sums sales because <code>sales</code> is a measure.</li><li><strong>Modify:</strong> Drag <code>profit</code> to <strong>Color</strong> only if you want a second encoding; otherwise use a single teal color.</li><li><strong>Format:</strong> Right-click Sales axis → Format → Numbers → Currency (standard), 0 decimals. Marks → Label → Show mark labels. Edit title to <code>Sales by Category</code>.</li><li><strong>Tooltip:</strong> Edit Tooltip to: <code>Category: &lt;category&gt; | Sales: &lt;sales&gt; | Profit: &lt;profit&gt;</code>.</li><li><strong>Insight:</strong> Compare scale and profitability; high sales does not automatically mean high profit.</li></ul>
+
+<p><h3>Worksheet 2 — Monthly Sales (line chart)</h3></p>
+<ul><li><strong>Question:</strong> How does sales change over time?</li><li><strong>Fields:</strong> <code>order_date</code>, <code>sales</code>, <code>region</code>.</li><li><strong>Steps:</strong> Click <strong>New Worksheet</strong> → double-click the new tab → rename <code>Monthly Sales Trend</code> → drag <code>order_date</code> to <strong>Columns</strong> → click the date pill and choose <strong>Month</strong> (continuous/green) → drag <code>sales</code> to <strong>Rows</strong> → choose <strong>Line</strong> → drag <code>region</code> to <strong>Color</strong> → drag <code>category</code> to Filters.</li><li><strong>Happens:</strong> Tableau connects monthly aggregated sales points, revealing trend and seasonality.</li><li><strong>Modify:</strong> Add <code>profit</code> to Tooltip; use Analytics → drag <strong>Trend Line</strong> to the view for a simple trend.</li><li><strong>Format:</strong> Format sales as currency; remove heavy gridlines; title <code>Monthly Sales Trend by Region</code>.</li><li><strong>Insight:</strong> Look for growth, dips, and regions moving differently.</li></ul>
+
+<p><h3>Worksheet 3 — Sales by Segment (pie chart)</h3></p>
+<ul><li><strong>Question:</strong> What share of sales comes from each segment?</li><li><strong>Fields:</strong> <code>segment</code>, <code>sales</code>.</li><li><strong>Steps:</strong> Click <strong>New Worksheet</strong> → double-click the new tab → rename <code>Sales by Segment</code> → select <code>segment</code> and <code>sales</code> in Data pane → Show Me → <strong>Pie</strong> → drag <code>segment</code> to <strong>Color</strong> → drag <code>sales</code> to <strong>Label</strong> → drag <code>sales</code> to <strong>Tooltip</strong>.</li><li><strong>Happens:</strong> Each segment becomes a slice sized by sales.</li><li><strong>Modify:</strong> On Label, choose percent of total via Quick Table Calculation → Percent of Total if you want shares; keep raw sales in Tooltip.</li><li><strong>Format:</strong> Use three distinct but accessible colors; avoid more than six slices.</li><li><strong>Sort:</strong> Click the sort icon or sort Segment by SUM(Sales) descending.</li><li><strong>Insight:</strong> Segment mix supports targeting and resource allocation; use bars if slices are hard to compare.</li></ul>
+
+<p><h3>Worksheet 4 — Sales by State (map)</h3></p>
+<ul><li><strong>Question:</strong> Where are sales located geographically?</li><li><strong>Fields:</strong> <code>state</code>, <code>sales</code>, <code>profit</code>.</li><li><strong>Steps:</strong> Click <strong>New Worksheet</strong> → double-click the new tab → rename <code>Sales by State Map</code> → double-click <code>state</code> → Tableau creates a map → drag <code>sales</code> to <strong>Color</strong> → drag <code>profit</code> to <strong>Tooltip</strong> → choose a sequential color palette.</li><li><strong>Happens:</strong> Tableau geocodes state names and places marks on a map.</li><li><strong>Modification:</strong> If Tableau asks for a geographic role, select State/Province; exclude unknown locations if any.</li><li><strong>Formatting:</strong> Map → Map Layers → reduce background; format currency; show labels only when readable.</li><li><strong>Insight:</strong> Geography can reveal concentration; use profit color or tooltip to find high-sales/low-profit locations.</li></ul>
+
+<p><h3>Worksheet 5 — Sales vs Profit (scatter plot)</h3></p>
+<ul><li><strong>Question:</strong> Which categories or products have sales but weak profit?</li><li><strong>Fields:</strong> <code>sales</code>, <code>profit</code>, <code>category</code>, <code>product_name</code>.</li><li><strong>Steps:</strong> Click <strong>New Worksheet</strong> → double-click the new tab → rename <code>Sales vs Profit</code> → drag <code>sales</code> to <strong>Columns</strong> → drag <code>profit</code> to <strong>Rows</strong> → drag <code>category</code> to <strong>Color</strong> → drag <code>product_name</code> to <strong>Detail</strong> → Analytics → drag <strong>Trend Line</strong> to view.</li><li><strong>Happens:</strong> Each product is a mark; quadrant position compares sales and profit.</li><li><strong>Modification:</strong> Add a zero reference line to both axes: Analytics → Reference Line → drag to Table; set value 0.</li><li><strong>Formatting:</strong> Currency axes; edit tooltip with product, sales, profit, discount.</li><li><strong>Insight:</strong> Marks below zero profit deserve investigation, especially when sales are large.</li></ul>
+
+<p><h3>Worksheet 6 — Sales Distribution (histogram)</h3></p>
+<ul><li><strong>Question:</strong> What does the distribution of order-line sales look like?</li><li><strong>Fields:</strong> <code>sales</code>.</li><li><strong>Steps:</strong> Click <strong>New Worksheet</strong> → double-click the new tab → rename <code>Sales Distribution</code> → right-click <code>sales</code> → Create → <strong>Bins</strong> → accept a bin size such as 50 → drag <code>sales (bin)</code> to Columns → drag <code>Number of Records</code> to Rows.</li><li><strong>Happens:</strong> Tableau counts rows in each sales range.</li><li><strong>Modification:</strong> Edit bin size to make the pattern readable; add <code>category</code> to Color only for a teaching comparison.</li><li><strong>Formatting:</strong> Label axes <code>Sales range</code> and <code>Order-line count</code>; remove clutter.</li><li><strong>Insight:</strong> Skew and outliers explain why averages can mislead.</li></ul>
+
+<p><h3>Worksheet 7 — Regional Performance (text table)</h3></p>
+<ul><li><strong>Question:</strong> Which regions combine sales and profit?</li><li><strong>Fields:</strong> <code>region</code>, <code>sales</code>, <code>profit</code>, <code>quantity</code>.</li><li><strong>Steps:</strong> Click <strong>New Worksheet</strong> → double-click the new tab → rename <code>Regional Performance</code> → drag <code>region</code> to Rows → drag <code>sales</code>, <code>profit</code>, <code>quantity</code> to <strong>Text</strong> on Marks, one at a time → use Measure Names/Values if Tableau creates them.</li><li><strong>Happens:</strong> Tableau creates one row per region with summary values.</li><li><strong>Modification:</strong> Add <code>Profit Margin</code> to Text; sort by profit descending.</li><li><strong>Formatting:</strong> Currency and whole-number formats; align numeric columns right; use a subtle row band.</li><li><strong>Insight:</strong> A region can rank differently on sales, units, profit, and margin.</li></ul>
+
+<p><h3>Worksheet 8 — Category vs Region (highlight table)</h3></p>
+<ul><li><strong>Question:</strong> Which category-region combinations are strongest?</li><li><strong>Fields:</strong> <code>category</code>, <code>region</code>, <code>profit</code>.</li><li><strong>Steps:</strong> Click <strong>New Worksheet</strong> → double-click the new tab → rename <code>Category vs Region</code> → drag <code>category</code> to Rows → drag <code>region</code> to Columns → drag <code>profit</code> to <strong>Color</strong> → choose <strong>Show Me → highlight table</strong> → drag <code>profit</code> to Text.</li><li><strong>Happens:</strong> Every cell represents a category-region intersection; color makes highs/lows visible.</li><li><strong>Modification:</strong> Use a diverging palette centered at zero so losses and gains are distinct.</li><li><strong>Formatting:</strong> Currency with 0 decimals; center text; title <code>Profit by Category and Region</code>.</li><li><strong>Insight:</strong> The matrix identifies where to replicate success or investigate losses.</li></ul>
+
+<p>---</p>
+<p><h2>PART 4 — Calculated fields</h2></p>
+
+<p>Create each with <strong>Analysis → Create Calculated Field</strong>, name it exactly, paste the formula, click <strong>Apply</strong>, then <strong>OK</strong>.</p>
+
+<ol><li><strong>Profit Margin</strong> — measures profit per sales dollar; use it to compare efficiency across categories of different size.</li></ol>
+<p>   ``<code></p>
+<p>   SUM([profit]) / SUM([sales])</p>
+<p>   </code>`<code></p>
+<p>   Put it on Label or Tooltip; format as Percentage. If your class data can contain zero sales, use </code>IF SUM([sales])=0 THEN 0 ELSE SUM([profit])/SUM([sales]) END<code>.</p>
+<ol><li><strong>Order Count</strong> — counts unique orders rather than rows.</li></ol>
+<p>   </code>`<code></p>
+<p>   COUNTD([order_id])</p>
+<p>   </code>`<code></p>
+<p>   Put it on Text for a KPI; explain why COUNTD avoids counting multiple product lines as multiple orders.</p>
+<ol><li><strong>Customer Count</strong></li></ol>
+<p>   </code>`<code></p>
+<p>   COUNTD([customer_id])</p>
+<p>   </code>`<code></p>
+<p>   Use on a customer KPI or by region.</p>
+<ol><li><strong>Shipping Days</strong></li></ol>
+<p>   </code>`<code></p>
+<p>   DATEDIFF(&#x27;day&#x27;,[order_date],[ship_date])</p>
+<p>   </code>`<code></p>
+<p>   Put it on Rows with </code>ship_mode<code>; use AVG(Shipping Days) for typical delivery time.</p>
+<ol><li><strong>Profit Status</strong></li></ol>
+<p>   </code>`<code></p>
+<p>   IF SUM([profit]) &gt;= 0 THEN &quot;Profitable&quot; ELSE &quot;Loss&quot; END</p>
+<p>   </code>`<code></p>
+<p>   Put it on Color in a product table. Explain that aggregation inside the IF makes the status depend on the current view level.</p>
+
+<p><strong>Trainer says:</strong> “A calculated field is a reusable business definition. Build it once, then use it consistently in sheets, dashboards, and stories.”</p>
+
+<p>---</p>
+<p><h2>PART 5 — Dashboard 1: Executive Sales Overview</h2></p>
+
+<p>Create three KPI sheets first: </code>Total Sales KPI<code>, </code>Total Profit KPI<code>, and </code>Order Count KPI<code>. For each: new sheet → put the relevant measure on <strong>Text</strong> → increase font size → center alignment → hide headers → title the sheet.</p>
+
+<ol><li>Click <strong>New Dashboard</strong>; rename </code>Executive Sales Overview<code>.</li><li>In the left Dashboard pane set <strong>Size → Fixed Size → 1200 × 800</strong> (or Automatic if screens vary).</li><li>Drag a <strong>Vertical container</strong> onto the canvas.</li><li>Drag a <strong>Horizontal container</strong> near the top; place the three KPI sheets inside it.</li><li>Drag </code>Monthly Sales Trend<code> below the KPIs.</li><li>Add </code>Sales by Category<code> and a new </code>Sales by Region<code> sheet below or beside the trend.</li><li>Use Layout pane to set padding to 8–12 px and consistent borders.</li><li>Add a dashboard title: Dashboard → Show Title; edit to </code>Executive Sales Overview<code>.</li><li>From a sheet’s filter menu choose <strong>Apply to Worksheets → All Using This Data Source</strong> for </code>region<code>, </code>category<code>, and </code>order_date<code> where appropriate.</li><li>Make the category chart interactive: click the chart → use the funnel <strong>Use as Filter</strong>, or Dashboard → Actions → Add Action → Filter → Source </code>Sales by Category<code> → Target all relevant sheets → Run action on Select.</li><li>Remove unnecessary legends and heavy gridlines; retain legends that explain color.</li><li>Test: click one category, verify trend, region, and KPIs update; click blank space to clear.</li></ol>
+
+<p><strong>Layout:</strong> top row = Sales / Profit / Orders; middle = Monthly Sales Trend; bottom = Sales by Category + Sales by Region. <strong>Business narrative:</strong> size, trend, mix, and geography.</p>
+
+<p>---</p>
+<p><h2>PART 6 — Dashboard 2: Product Profitability</h2></p>
+
+<p>Create these sheets:</p>
+
+<p><strong>Profit by Sub-Category:</strong> </code>sub_category<code> to Rows → </code>profit<code> to Columns → sort descending → </code>category<code> to Color → Profit Margin and Profit Status to Tooltip → add Region filter.</p>
+
+<p><strong>Discount vs Profit:</strong> </code>discount<code> to Columns → </code>profit<code> to Rows → </code>product_name<code> to Detail → </code>category<code> to Color → add trend line → add zero reference lines. Explain that correlation is not proof of causation.</p>
+
+<p><strong>Top 10 Products:</strong> </code>product_name<code> to Rows → </code>profit<code> to Columns → filter Product → Top → By field → Top 10 by SUM(profit) → sort descending → add </code>sales<code>, </code>Profit Margin<code>, </code>Profit Status<code> to Tooltip.</p>
+
+<p><strong>Product Profit Table:</strong> </code>category<code>, </code>sub_category<code>, </code>product_name<code> on Rows → </code>sales<code>, </code>profit<code>, </code>Profit Margin<code>, </code>Profit Status<code> on Text → color Profit Status → filter to a manageable category.</p>
+
+<p><strong>Assemble:</strong> Click <strong>New Dashboard</strong> → double-click the dashboard tab → rename </code>Product Profitability<code> → top row </code>Profit by Sub-Category<code> and </code>Discount vs Profit<code>; bottom row </code>Top 10 Products<code> and </code>Product Profit Table<code>; add Category, Sub-Category, and Region filters; apply each to relevant worksheets. Add a Filter Action: Dashboard → Actions → Add Action → Filter; source </code>Profit by Sub-Category<code>; targets the other three; run on Select; clearing selection shows all.</p>
+
+<p><strong>Explain the click:</strong> selecting a sub-category sends that selected dimension value as a filter to target views, so the product table and scatter plot show only matching records.</p>
+
+<p>---</p>
+<p><h2>PART 7 — Dashboard 3: Customer &amp; Operations</h2></p>
+
+<p><strong>Sales by Segment:</strong> </code>segment<code> + </code>sales<code>; use bars or pie; add Region filter.</p>
+
+<p><strong>Orders by Ship Mode:</strong> </code>ship_mode<code> to Rows → </code>Order Count<code> to Columns → sort descending → add Segment to Color.</p>
+
+<p><strong>Average Shipping Days:</strong> </code>ship_mode<code> to Columns → </code>Shipping Days<code> to Rows → change aggregation to AVG → add reference line for overall average.</p>
+
+<p><strong>Top 10 Customers:</strong> </code>customer_name<code> to Rows → </code>sales<code> to Columns → Filter → Top 10 by SUM(sales) → add Order Count and Profit Margin to Tooltip.</p>
+
+<p>Assemble </code>Customer &amp; Operations<code>: Segment and Ship Mode at top; shipping days and top customers below. Add Region and Segment filters. Add a dashboard action from Segment chart to the other views. Test Consumer → only Consumer-related operations remain; clear selection → all segments return.</p>
+
+<p>---</p>
+<p><h2>PART 8 — Parameter: Select Metric</h2></p>
+
+<p>A filter chooses which records remain. A parameter is a user-controlled value that can change a calculation, threshold, or view logic.</p>
+
+<ol><li>In Data pane menu choose <strong>Create Parameter</strong>.</li><li>Name it </code>Select Metric<code>; Data type String; Allowable values List: </code>Sales<code>, </code>Profit<code>, </code>Quantity<code>.</li><li>Create calculated field </code>Selected Metric<code>:</li></ol>
+<p>   </code>`<code></p>
+<p>   CASE [Select Metric]</p>
+<p>   WHEN &quot;Sales&quot; THEN SUM([sales])</p>
+<p>   WHEN &quot;Profit&quot; THEN SUM([profit])</p>
+<p>   WHEN &quot;Quantity&quot; THEN SUM([quantity])</p>
+<p>   END</p>
+<p>   </code>`<code></p>
+<ol><li>Build a sheet: </code>category<code> to Rows → </code>Selected Metric<code> to Columns → sort descending.</li><li>Right-click parameter in Data pane → <strong>Show Parameter</strong>.</li><li>Select Sales and observe currency scale; select Profit and observe positive/negative values; select Quantity and observe units. Update the axis title or tooltip to say </code>Selected Metric<code>.</li></ol>
+
+<p><strong>Trainer says:</strong> “A filter removes or keeps data. A parameter changes the question or calculation while the underlying data stays available.”</p>
+
+<p>---</p>
+<p><h2>PART 9 — Feature demonstrations</h2></p>
+
+<p>For each feature use <strong>WHAT → WHY → WHERE → EXACT STEPS → MODIFICATION → RESULT → BUSINESS USE</strong>.</p>
+
+<ul><li><strong>Sorting:</strong> What: order marks. Why: rank. Where: toolbar sort icons or pill menu. Steps: click </code>category<code> and Sort Descending by SUM(sales). Modify to profit. Result: highest first. Use: prioritize.</li><li><strong>Filtering:</strong> What: limit view. Why: focus. Where: Filters shelf. Steps: drag </code>region<code> to Filters → select East. Modify to “Only”. Result: East only. Use: regional review.</li><li><strong>Grouping:</strong> What: combine members. Why: simplify. Steps: Ctrl-select states → right-click → Group. Modify alias. Result: custom territory. Use: sales territories.</li><li><strong>Sets:</strong> What: reusable member collection. Why: compare a chosen group. Steps: select top products → right-click → Create Set. Result: IN/OUT set. Use: strategic accounts.</li><li><strong>Top N:</strong> What: dynamic ranking filter. Steps: Product filter → Top → 10 by SUM(profit). Use: focus on winners.</li><li><strong>Hierarchies / drill-down:</strong> In Data pane, drag </code>category<code> over </code>sub_category<code> to create hierarchy; click + on a category in the view. Use: move from overview to detail.</li><li><strong>Dual Axis:</strong> Put Sales and Profit on Rows → right-click second axis → Dual Axis. Use: compare different measures; avoid misleading scales.</li><li><strong>Synchronize Axis:</strong> Right-click secondary axis → Synchronize Axis. Use only when units/scales are comparable.</li><li><strong>Table calculation:</strong> Right-click Sales pill → Quick Table Calculation → Percent of Total. Use: share, not absolute size.</li><li><strong>Running Total:</strong> Sales pill → Quick Table Calculation → Running Total. Use: cumulative progress over months.</li><li><strong>Difference:</strong> Sales pill → Quick Table Calculation → Difference. Use: month-over-month change.</li><li><strong>Reference line:</strong> Analytics pane → drag Reference Line to Table → Average or 0. Use: benchmark.</li><li><strong>Trend line:</strong> Analytics → drag Trend Line. Use: directional pattern; explain it is not causality.</li><li><strong>Forecast:</strong> Analytics → Forecast → Show Forecast on a monthly view. Use: planning; label it as model-based.</li><li><strong>Tooltip:</strong> Marks → Tooltip → edit text and insert fields. Use: context without clutter.</li><li><strong>Highlighting:</strong> Dashboard → Actions → Highlight; source Region or Category. Use: trace one member across views.</li><li><strong>Parameters:</strong> Show Parameter; connect to a calculated field. Use: scenario switching.</li><li><strong>Calculated fields:</strong> Analysis → Create Calculated Field; validate; reuse. Use: consistent definitions.</li></ul>
+
+<p>---</p>
+<p><h2>PART 10 — LOD expressions</h2></p>
+
+<p>LOD means <strong>level of detail</strong>: you tell Tableau the grain at which to calculate, even if the view has a different grain.</p>
+
+<ul><li><strong>FIXED:</strong> </code>{ FIXED [customer_name] : SUM([sales]) }<code> calculates each customer’s total sales regardless of dimensions in the view. Create </code>Customer Sales (Fixed)<code> with this formula, put </code>customer_name<code> and the calculation in a table, sort descending, and compare it with a Region filter. Explain that FIXED may ignore ordinary dimension filters unless the filter is added to Context.</li><li><strong>INCLUDE:</strong> </code>{ INCLUDE [product_name] : SUM([profit]) }<code> adds product detail to the calculation even when the view is at category level.</li><li><strong>EXCLUDE:</strong> </code>{ EXCLUDE [sub_category] : SUM([sales]) }<code> removes sub-category detail from the calculation to show a parent-level total.</li></ul>
+
+<p><strong>Practical teaching question:</strong> “If the view shows Region but I need each customer’s total across the whole dataset, which LOD should I test?” Answer: FIXED customer calculation, then discuss filter order.</p>
+
+<p>---</p>
+<p><h2>PART 11 — Story with business narrative</h2></p>
+
+<ol><li>Click <strong>New Story</strong>; set story size to match dashboards.</li><li>Add story points using the exact titles below. After placing a dashboard, click <strong>Add Caption</strong> and write the management question plus takeaway.</li></ol>
+
+<table><thead><tr><th>Point</th><th>Use</th><th>Question / student explanation</th></tr></thead><tbody><tr><td>1 Executive Overview</td><td>Dashboard 1</td><td>What is the overall size, trend, and mix?</td></tr><tr><td>2 Where Are Sales?</td><td>Sales by State Map + region views</td><td>Which geographies lead and where is activity concentrated?</td></tr><tr><td>3 Where Is Profit?</td><td>Dashboard 2</td><td>Which categories, sub-categories, and products create profit?</td></tr><tr><td>4 Where Is the Risk?</td><td>Discount vs Profit + highlight table</td><td>Where do discounts and losses require investigation?</td></tr><tr><td>5 Customers &amp; Operations</td><td>Dashboard 3</td><td>Which segments and delivery modes shape the customer experience?</td></tr><tr><td>6 Management Focus</td><td>A filtered dashboard state</td><td>What action should management take next, and what evidence supports it?</td></tr></tbody></table>
+
+<p>To add each: click the desired dashboard/worksheet thumbnail → drag it into the story canvas → rename the story point → add caption → click the next point. Use the navigation arrows to move in sequence. The story should progress from <strong>what happened → where → why it matters → what to do</strong>.</p>
+
+<p>---</p>
+<p><h2>PART 12 — Professional finishing</h2></p>
+
+<ol><li>Use one font family and a clear title hierarchy.</li><li>Use navy for structure, teal for positive emphasis, and a diverging red/teal palette for profit.</li><li>Format Sales and Profit as currency; Margin as percentage; Quantity and Order Count as whole numbers.</li><li>Show labels only where they help; keep full detail in tooltips.</li><li>Remove unnecessary gridlines: Format → Lines → Grid Lines → None.</li><li>Use containers and 8–12 px padding for alignment.</li><li>Keep legends close to the view; remove duplicate legends.</li><li>Add concise filter titles: </code>Region<code>, </code>Category<code>, </code>Segment<code>.</li><li>Make KPI sheets large, centered, and visually consistent.</li><li>Test every action, filter, tooltip, and clear-selection behavior before publishing.</li></ol>
+
+<p>---</p>
+<p><h2>PART 13 — Publish to Tableau Public</h2></p>
+
+<ol><li>Save the workbook locally: File → Save As.</li><li>Sign in to Tableau Public.</li><li>Choose File → Save to Tableau Public As.</li><li>Enter a clear workbook name such as </code>Superstore Training Dashboard - Your Name<code>.</li><li>Click Save/Publish and wait for the browser page.</li><li>Open the published visualization and test filters and story navigation.</li><li>Copy the public link.</li><li>Share the link only after checking the workbook contains no confidential, personal, company, student, customer, or sensitive data. Tableau Public content is public.</li></ol>
+
+<p><strong>Trainer says:</strong> “Public means anyone may be able to see it. Treat the publish step as a data-governance checkpoint, not just a Save button.”</p>
+
+<p>---</p>
+<p><h2>PART 14 — Exact 3-hour teaching plan</h2></p>
+
+<table><thead><tr><th>Time</th><th>Activity</th><th>Deliverable</th></tr></thead><tbody><tr><td>0–15</td><td>Introduction, interface, connect CLEAN</td><td>Data source ready</td></tr><tr><td>15–45</td><td>Basic visualizations</td><td>8 worksheets</td></tr><tr><td>45–65</td><td>Dashboard 1</td><td>Executive overview</td></tr><tr><td>65–95</td><td>Dashboard 2</td><td>Product profitability</td></tr><tr><td>95–115</td><td>Dashboard 3</td><td>Customer &amp; operations</td></tr><tr><td>115–140</td><td>Filters, parameter, actions</td><td>Interactive controls</td></tr><tr><td>140–160</td><td>Story</td><td>Six narrative points</td></tr><tr><td>160–180</td><td>Publish and assignment</td><td>Tested public link or local submission</td></tr></tbody></table>
+
+<p><strong>Pacing rule:</strong> demonstrate one action, have students repeat it, then ask one observation before continuing.</p>
+
+<p>---</p>
+<p><h2>PART 15 — Student practical assignment</h2></p>
+
+<p>Independently submit:</p>
+<ul><li>Minimum 8 worksheets, including one map and one line chart.</li><li>3 dashboards with clear titles and layout.</li><li>3 calculated fields, including one profitability field.</li><li>2 filters, 1 parameter, and 1 dashboard action.</li><li>Profitability analysis with sales, profit, margin, and risk interpretation.</li><li>One Story with 5–6 story points and a business narrative.</li><li>Tableau Public publication only if the data is safe to publish.</li></ul>
+
+<p><strong>Marking checklist:</strong> correctness 30%; practical construction 25%; interactivity 20%; design/readability 15%; narrative/insight 10%.</p>
+
+<p>---</p>
+<p><h2>PART 16 — Trainer script</h2></p>
+
+<ul><li><strong>Opening:</strong> “Today we are not memorizing chart names. We will start with rows of orders and finish with a management story.”</li><li><strong>Data pane:</strong> “Dimensions describe the slice; measures provide the number. Tableau combines them when we place them on shelves.”</li><li><strong>Rows and Columns:</strong> “Rows and Columns are the grammar of the view. Category on Rows and Sales on Columns reads as sales for each category.”</li><li><strong>Marks:</strong> “A mark is a visible result. Color, size, label, detail, and tooltip give that result more meaning.”</li><li><strong>Filters:</strong> “A filter narrows the view; it does not erase the source data.”</li><li><strong>Calculated fields:</strong> “We are turning a business definition into a reusable field, so every worksheet can use the same logic.”</li><li><strong>Dashboards:</strong> “A dashboard should answer one management question. If a chart does not support that question, remove it.”</li><li><strong>Actions:</strong> “Clicking a mark is a question: show me the rest of the dashboard for this selection.”</li><li><strong>Parameters:</strong> “A parameter lets the viewer switch the metric or scenario without rebuilding the chart.”</li><li><strong>LOD:</strong> “LOD tells Tableau which grain matters. It is useful when the visual grain and calculation grain are different.”</li><li><strong>Story:</strong> “Do not read six charts aloud. Explain what changed, where it happened, what risk exists, and what action follows.”</li><li><strong>Publishing:</strong> “Before sharing, check the data. A beautiful public dashboard with private information is still a serious mistake.”</li></ul>
+
+<p><h2>Final student exit check</h2></p>
+
+<p>Can the student explain <strong>why</strong> each field was placed where it was, not only reproduce the clicks? Can they click a category and explain what changed? Can they distinguish sales from profit and absolute value from percentage? If yes, the practical objective has been met.</p>
+
+
+<p>---</p>
+<p><h2>FINAL ERROR-CHECK: DO THIS BEFORE TEACHING OR SUBMITTING</h2></p>
+
+<ol><li>Open the workbook and confirm the </code>CLEAN<code> sheet is the data source.</li><li>Confirm there are exactly 8 basic worksheets: </code>Sales by Category<code>, </code>Monthly Sales Trend<code>, </code>Sales by Segment<code>, </code>Sales by State Map<code>, </code>Sales vs Profit<code>, </code>Sales Distribution<code>, </code>Regional Performance<code>, and </code>Category vs Region<code>.</li><li>Open every worksheet and check that no red error indicator appears.</li><li>Check that Sales and Profit use <strong>SUM</strong>, Quantity uses <strong>SUM</strong>, and Order Count/Customer Count use <strong>COUNTD</strong>.</li><li>Check that </code>order_date<code> and </code>ship_date<code> are dates, not strings.</li><li>Check that currency fields use currency format, </code>Profit Margin<code> uses percentage format, and counts use whole numbers.</li><li>Test every filter by selecting one value and clearing it again.</li><li>Test every dashboard action by clicking one mark and then clicking blank space to clear the selection.</li><li>Test the parameter three times: </code>Sales<code>, </code>Profit<code>, and </code>Quantity<code>. Confirm the view changes each time.</li><li>Open the Story and click through all six story points in order.</li><li>Read every tooltip once; remove technical clutter and correct any blank field tokens.</li><li>Check that the dashboard title matches its actual content.</li><li>Save a local copy before publishing.</li><li>Confirm the data contains no confidential, personal, student, customer, company, or sensitive information.</li><li>Publish only after the previous checks pass.</li></ol>
+
+<p><h3>Fast recovery table</h3></p>
+
+<table><thead><tr><th>Problem</th><th>Exact fix</th></tr></thead><tbody><tr><td>Blank worksheet</td><td>Drag at least one dimension and one measure into Rows/Columns, or choose Show Me after selecting fields.</td></tr><tr><td>Wrong aggregation</td><td>Click the measure pill → Measure → choose SUM, AVG, or COUNTD as instructed.</td></tr><tr><td>Duplicate order count</td><td>Use the calculated field </code>Order Count<code>; never use Number of Records for orders.</td></tr><tr><td>Map does not appear</td><td>Double-click </code>state<code>; then click the unknown-location indicator and assign the geographic role State/Province.</td></tr><tr><td>Profit status error</td><td>Use </code>IF SUM([profit]) &gt;= 0 THEN &quot;Profitable&quot; ELSE &quot;Loss&quot; END<code>. Check straight quotation marks.</td></tr><tr><td>Selected Metric error</td><td>Parameter values must be the exact strings </code>Sales<code>, </code>Profit<code>, and </code>Quantity`; calculated field must use CASE.</td></tr><tr><td>Dashboard sheets do not respond</td><td>Dashboard → Actions → confirm the source sheet, target sheets, and Run action on Select.</td></tr><tr><td>Filter changes only one sheet</td><td>Filter menu → Apply to Worksheets → All Using This Data Source.</td></tr><tr><td>Story point is empty</td><td>Select a dashboard or worksheet thumbnail first, then drag it into the story canvas.</td></tr><tr><td>Published data is unsafe</td><td>Stop publishing, remove the data, and use the included synthetic practice file.</td></tr></tbody></table></main></body></html>
